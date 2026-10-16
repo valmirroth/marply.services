@@ -1,7 +1,7 @@
 package repository
 
 const qrySemestral = `select codcal, codbh, perref, sitafa,
-		codccu, dtApuracao, codfil, 
+		resumo.codccu, cc.nomccu, dtApuracao, resumo.codfil, 
 		resumo.CRACHA, resumo.Colaborador, 
 		resumo.numcad, resumo.numemp, resumo.tipcol, 
 		resumo.ValHoraMes, ValHoraCalculado, resumo.dessit, 
@@ -203,11 +203,12 @@ select codcal, codbh, perref, sitafa,
 			resumo.numemp,  resumo.tipcol, resumo.ValHoraMes, 
 			resumo.dessit, resumo.codsit, horamin
 ) as resumo
+left join r018ccu cc on cc.codccu = resumo.codccu
 order by numemp asc, numcad asc, tipcol asc, dtApuracao asc
  `
 
 const qryMensal = `select codcal, codbh, perref, sitafa,
-		codccu, dtApuracao, codfil, 
+		resumo.codccu, cc.nomccu, dtApuracao, resumo.codfil, 
 		resumo.CRACHA, resumo.Colaborador, 
 		resumo.numcad, resumo.numemp, resumo.tipcol, 
 		resumo.ValHoraMes, ValHoraCalculado, resumo.dessit, 
@@ -405,4 +406,6 @@ select codcal, codbh, perref, sitafa,
 			resumo.numemp,  resumo.tipcol, resumo.ValHoraMes, 
 			resumo.dessit, resumo.codsit, horamin
 ) as resumo
+
+left join r018ccu cc on cc.codccu = resumo.codccu
 order by numemp, numcad, tipcol, dtApuracao asc `

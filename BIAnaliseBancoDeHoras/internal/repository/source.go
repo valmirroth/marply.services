@@ -133,6 +133,7 @@ func LoadFromSQL(ctx context.Context, connStr string) ([]model.RawRow, error) {
 			perref      sql.NullString
 			sitafa      sql.NullString // --- IGNORE ---
 			codccu      sql.NullString
+			nomccu      sql.NullString
 			dtStr       sql.NullString
 			codfil      sql.NullInt64
 			cracha      sql.NullString
@@ -147,7 +148,7 @@ func LoadFromSQL(ctx context.Context, connStr string) ([]model.RawRow, error) {
 			horas       sql.NullFloat64
 			valorReais  sql.NullFloat64
 		)
-		if err := rows.Scan(&codcal, &codbh, &perref, &sitafa, &codccu, &dtStr, &codfil, &cracha, &colab, &numemp, &numcad, &tipcol, &valHoraMes, &valHoraCalc, &dessit, &codsit, &horas, &valorReais); err != nil {
+		if err := rows.Scan(&codcal, &codbh, &perref, &sitafa, &codccu, &nomccu, &dtStr, &codfil, &cracha, &colab, &numemp, &numcad, &tipcol, &valHoraMes, &valHoraCalc, &dessit, &codsit, &horas, &valorReais); err != nil {
 			return nil, err
 		}
 		var dt *time.Time
@@ -170,6 +171,7 @@ func LoadFromSQL(ctx context.Context, connStr string) ([]model.RawRow, error) {
 			CodBh:            int(codbh.Int64),
 			NumCad:           int(numcad.Int64),
 			CodCcu:           strings.TrimSpace(codccu.String),
+			NomCcu:           strings.TrimSpace(nomccu.String),
 			SitAfa:           strings.TrimSpace(sitafa.String),
 			CodFil:           int(codfil.Int64),
 			CodCal:           int(codcal.Int64),
@@ -220,6 +222,7 @@ func LoadFromCSV(path string, sep rune) ([]model.RawRow, error) {
 	iCodBh := idx("codbh")
 	iNumCad := idx("numcad")
 	iCodCcu := idx("codccu")
+	iNomCcu := idx("nomccu")
 	iCodFil := idx("codfil")
 	iCodCal := idx("codcal")
 	iPerRef := idx("perref")
@@ -273,6 +276,7 @@ func LoadFromCSV(path string, sep rune) ([]model.RawRow, error) {
 			CodBh:            numi(get(r, iCodBh)),
 			NumCad:           numi(get(r, iNumCad)),
 			CodCcu:           get(r, iCodCcu),
+			NomCcu:           get(r, iNomCcu),
 			CodFil:           numi(get(r, iCodFil)),
 			CodCal:           numi(get(r, iCodCal)),
 			PerRef:           pref,
@@ -314,6 +318,7 @@ func LoadFromSQLMensal(ctx context.Context, connStr string) ([]model.RawRow, err
 			perref      sql.NullString
 			sitafa      sql.NullString // --- IGNORE ---
 			codccu      sql.NullString
+			nomccu      sql.NullString
 			dtStr       sql.NullString
 			codfil      sql.NullInt64
 			cracha      sql.NullString
@@ -328,7 +333,7 @@ func LoadFromSQLMensal(ctx context.Context, connStr string) ([]model.RawRow, err
 			horas       sql.NullFloat64
 			valorReais  sql.NullFloat64
 		)
-		if err := rows.Scan(&codcal, &codbh, &perref, &sitafa, &codccu, &dtStr, &codfil, &cracha, &colab, &numemp, &numcad, &tipcol, &valHoraMes, &valHoraCalc, &dessit, &codsit, &horas, &valorReais); err != nil {
+		if err := rows.Scan(&codcal, &codbh, &perref, &sitafa, &codccu, &nomccu, &dtStr, &codfil, &cracha, &colab, &numemp, &numcad, &tipcol, &valHoraMes, &valHoraCalc, &dessit, &codsit, &horas, &valorReais); err != nil {
 			return nil, err
 		}
 		var dt *time.Time
@@ -351,6 +356,7 @@ func LoadFromSQLMensal(ctx context.Context, connStr string) ([]model.RawRow, err
 			CodBh:            int(codbh.Int64),
 			NumCad:           int(numcad.Int64),
 			CodCcu:           strings.TrimSpace(codccu.String),
+			NomCcu:           strings.TrimSpace(nomccu.String),
 			SitAfa:           strings.TrimSpace(sitafa.String),
 			CodFil:           int(codfil.Int64),
 			CodCal:           int(codcal.Int64),

@@ -145,9 +145,9 @@ func InsertDetalhado(ctx context.Context, connStr, table string, rows []model.Pr
 	cols := []string{
 		"numemp", "codbh", "numcad", "codccu", "codfil", "codcal", "perref", "dtapuracao", "cracha", "colaborador",
 		"tipcol", "dessit", "codsit", "valhorames", "valhoracalculado", "horas_original", "banco_usado_na_linha",
-		"horas_saldo", "valor_saldo", "valor_reais", "banco_total_aplicado_no_grupo",
+		"horas_saldo", "valor_saldo", "valor_reais", "banco_total_aplicado_no_grupo", "nomccu",
 	}
-	placeholders := "(@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,@p10,@p11,@p12,@p13,@p14,@p15,@p16,@p17,@p18,@p19,@p20,@p21)"
+	placeholders := "(@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,@p10,@p11,@p12,@p13,@p14,@p15,@p16,@p17,@p18,@p19,@p20,@p21,@p22)"
 	sqlStr := fmt.Sprintf("INSERT INTO %s (%s) VALUES %s", table, join(cols, ","), placeholders)
 
 	tx, err := db.BeginTx(ctx, nil)
@@ -181,6 +181,7 @@ func InsertDetalhado(ctx context.Context, connStr, table string, rows []model.Pr
 			r.NumEmp, r.CodBh, r.NumCad, r.CodCcu, r.CodFil, r.CodCal, perrefStr, perApuStr, r.Cracha, r.Colaborador,
 			r.TipCol, r.DesSit, r.CodSit, strconv.FormatFloat(r.ValHoraMes, 'f', 3, 64), strconv.FormatFloat(r.ValHoraCalculado, 'f', 3, 64), strconv.FormatFloat(r.HorasOriginal, 'f', 3, 64), strconv.FormatFloat(r.BancoUsadoNaLinha, 'f', 3, 64),
 			strconv.FormatFloat(r.HorasSaldo, 'f', 3, 64), strconv.FormatFloat(r.ValorSaldo, 'f', 3, 64), strconv.FormatFloat(r.ValorReais, 'f', 3, 64), strconv.FormatFloat(r.BancoTotalAplicadoNoGrupo, 'f', 3, 64),
+			nullIfEmpty(r.NomCcu),
 		)
 		if err != nil {
 			_ = tx.Rollback()
@@ -250,6 +251,13 @@ func UpsertResumo(ctx context.Context, connStr, table string, rows []service.Sum
 		return total, err
 	}
 	return total, nil
+}
+
+func nullIfEmpty(s string) any {
+	if strings.TrimSpace(s) == "" {
+		return nil
+	}
+	return s
 }
 
 func makeQ(n int) string {

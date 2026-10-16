@@ -8,6 +8,7 @@ type RawRow struct {
 	CodBh            int
 	NumCad           int
 	CodCcu           string
+	NomCcu           string
 	CodFil           int
 	SitAfa           string
 	CodCal           int
@@ -31,6 +32,7 @@ type ProcessedRow struct {
 	NumCad                    int
 	SitAfa                    string
 	CodCcu                    string
+	NomCcu                    string
 	CodFil                    int
 	CodCal                    int
 	PerRef                    string

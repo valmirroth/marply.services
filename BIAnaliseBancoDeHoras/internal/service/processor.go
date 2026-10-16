@@ -81,7 +81,7 @@ func applyGroup(g []model.RawRow) []model.ProcessedRow {
 	for i, r := range rows {
 		processed[i] = model.ProcessedRow{
 			NumEmp: r.NumEmp, CodBh: r.CodBh, NumCad: r.NumCad,
-			CodCcu: r.CodCcu, CodFil: r.CodFil, CodCal: r.CodCal,
+			CodCcu: r.CodCcu, NomCcu: r.NomCcu, CodFil: r.CodFil, CodCal: r.CodCal,
 			SitAfa: r.SitAfa,
 			PerRef: r.PerRef, DtApuracao: r.DtApuracao,
 			Cracha: r.Cracha, Colaborador: r.Colaborador,
